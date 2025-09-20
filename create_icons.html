@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Extension Icons</title>
+    <style>
+        canvas {
+            border: 1px solid #ccc;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Generate Chrome Extension Icons</h2>
+    <p>Right-click each canvas and "Save image as..." with the specified filename:</p>
+
+    <div>
+        <h3>16x16 icon (save as icon16.png)</h3>
+        <canvas id="icon16" width="16" height="16"></canvas>
+    </div>
+
+    <div>
+        <h3>32x32 icon (save as icon32.png)</h3>
+        <canvas id="icon32" width="32" height="32"></canvas>
+    </div>
+
+    <div>
+        <h3>48x48 icon (save as icon48.png)</h3>
+        <canvas id="icon48" width="48" height="48"></canvas>
+    </div>
+
+    <div>
+        <h3>128x128 icon (save as icon128.png)</h3>
+        <canvas id="icon128" width="128" height="128"></canvas>
+    </div>
+
+    <script>
+        function createIcon(canvasId, size) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+
+            // Background
+            ctx.fillStyle = '#4285f4';
+            ctx.fillRect(0, 0, size, size);
+
+            // White circle for tab representation
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size/3, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // Small squares inside to represent tabs
+            ctx.fillStyle = '#4285f4';
+            const squareSize = Math.max(2, size/8);
+            const gap = Math.max(1, size/16);
+
+            for(let i = 0; i < 3; i++) {
+                for(let j = 0; j < 3; j++) {
+                    if(i === 1 && j === 1) continue; // Skip center
+                    const x = size/2 - squareSize*1.5 + i * (squareSize + gap);
+                    const y = size/2 - squareSize*1.5 + j * (squareSize + gap);
+                    ctx.fillRect(x, y, squareSize, squareSize);
+                }
+            }
+        }
+
+        createIcon('icon16', 16);
+        createIcon('icon32', 32);
+        createIcon('icon48', 48);
+        createIcon('icon128', 128);
+    </script>
+</body>
+</html>

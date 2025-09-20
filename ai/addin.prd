@@ -1,0 +1,25 @@
+# Description
+A Chrome browser addin that assists in identifying what web material is taking up too many browser tabs.
+
+The goal is to then go through the tabs for that material and delete them.
+
+# Addin actions
+1. Make a dictionary/hashmap for storing results
+- the key is a string and it is the domain of a browser tab
+- the value is an integer count of the number of times a domain has been seen
+2. Iterate over all tabs in the brwoser
+- Extract the domain name of the website
+www.google.com would be google.com
+app.microsoft.com would be microsoft.com
+microsoft.com would be microsoft.com
+ai.microsoft.com would be microsoft.com
+3. Count how many times each domain occurs
+- put the results in the hashmap
+- increase the hashmap value by 1 if the domain of the tab is already present
+- set the hashmap value to 1 if the domain is not present. The result is an item with {key=domain, count=1}
+4. After visiting all the browser tabs and putting them in the hashmap, find the 10 items with the highest count and write them to the console.
+
+# User interface
+Make a dropdown button that calculates the summary of domain occurrences.
+Make the dropdown button popup in a 1-item menu when the addin's icon is pressed.
+Give the Chrome addin an icon that appears in the Chrome addin toolbar. 
